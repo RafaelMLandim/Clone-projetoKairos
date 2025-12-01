@@ -309,3 +309,65 @@ export const appointments: Appointment[] = [
     status: "completed",
   },
 ];
+
+export interface AvariableTimesType {
+  monday: string[];
+  tuesday: string[];
+  wednesday: string[];
+  thursday: string[];
+  friday: string[];
+  saturday: string[];
+  sunday: string[];
+}
+
+const days = {
+  monday: [
+    "09:30",
+    "10:00",
+    "10:30",
+    "11:00",
+    "11:30",
+    "14:00",
+    "14:30",
+    "15:00",
+  ],
+  tuesday: [
+    "08:00",
+    "08:30",
+    "09:00",
+    "09:30",
+    "10:00",
+    "14:00",
+    "14:30",
+    "15:00",
+  ],
+  wednesday: ["09:00", "09:30", "10:00", "10:30", "11:00", "16:00", "16:30"],
+  thursday: ["08:00", "08:30", "09:00", "10:00", "10:30", "13:00", "13:30"],
+  friday: ["09:00", "09:30", "10:00", "11:00", "11:30", "14:00", "15:00"],
+  saturday: ["08:00", "08:30", "09:00", "10:00", "10:30"],
+  sunday: ["09:00", "09:30", "10:00", "10:30"],
+};
+export const getAvariableTimesByDoctor = async (
+  id: string
+): Promise<AvariableTimesType> => {
+  console.log("esse é o ", id);
+
+  return days;
+};
+
+export const saveAvariableTimeByDay = async (
+  value: string,
+  id: string,
+  day:
+    | "monday"
+    | "tuesday"
+    | "wednesday"
+    | "thursday"
+    | "friday"
+    | "saturday"
+    | "sunday"
+) => {
+  console.log(id);
+  days[day].push(value);
+  console.log(days[day]);
+};
