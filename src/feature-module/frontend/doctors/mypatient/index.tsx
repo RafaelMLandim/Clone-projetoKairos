@@ -10,19 +10,24 @@ import {
 } from "../../imagepath";
 import ImageWithBasePath from "../../../../components/imageWithBasePath";
 import PatientsCard from "../../../../components/PatientsCard";
-import { getPatiants, type Patient } from "../../../../service/PatientService";
+import {
+  getPatiantsBySearch,
+  type Patient,
+} from "../../../../service/PatientService";
 
 const MyPatient: React.FC = (props) => {
   const [patients, setPatients] = useState<Patient[]>([]);
+  const [search, setSearch] = useState("");
 
   const fechPatiants = async () => {
-    const respose = await getPatiants();
+    const respose = await getPatiantsBySearch({ search });
     setPatients(respose);
   };
 
   useEffect(() => {
     fechPatiants();
-  }, []);
+  }, [search]);
+
   return (
     <div>
       <Header {...props} />
@@ -94,6 +99,7 @@ const MyPatient: React.FC = (props) => {
                         type="text"
                         className="form-control"
                         placeholder="Search"
+                        onChange={(event) => setSearch(event.target.value)}
                       />
                       <span className="search-icon">
                         <i className="fa-solid fa-magnifying-glass" />

@@ -7,13 +7,9 @@ import ImageWithBasePath from "../../../../components/imageWithBasePath";
 import TabDays from "../../../../components/TabDays";
 import TabContentDay from "../../../../components/TabContentDay";
 import { useEffect, useState } from "react";
-import {
-  deleteAvariableTimeByDay,
-  getAvariableTimesByDoctor,
-  saveAvariableTimeByDay,
-  type AvariableTimesType,
-} from "../../../../fakedb/db";
+
 import { RemoveAvariableTimeModal } from "../../../../components/RemoveAvariableTimeModal";
+import { deleteAvariableTimeByDay, getAvariableTimesByDoctor, saveAvariableTimeByDay, type AvariableTimesType } from "../../../../service/AvariableTimeService";
 
 const AvailableTimings = (props: any) => {
   const [avariableTimes, setAvariableTimes] = useState<AvariableTimesType>({
