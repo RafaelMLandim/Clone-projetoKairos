@@ -1,6 +1,10 @@
 import { Link } from "react-router-dom";
 
-export function RemoveAvariableTimeModal() {
+interface removeAvariableTimeByDayProps{
+  removeAvariableTimeByDay:()=>void
+}
+
+export function RemoveAvariableTimeModal(props:removeAvariableTimeByDayProps) {
   return (
     <div className="modal fade info-modal" id="delete_slot">
       <div className="modal-dialog modal-dialog-centered">
@@ -18,7 +22,7 @@ export function RemoveAvariableTimeModal() {
               </div>
             </div>
             <div className="modal-btn text-center">
-              <Link to="#" className="btn btn-gray" data-bs-dismiss="modal">
+              <Link to="#" className="btn btn-gray" data-bs-dismiss="modal" onClick={props.removeAvariableTimeByDay}>
                 Sim, Remova
               </Link>
               <button

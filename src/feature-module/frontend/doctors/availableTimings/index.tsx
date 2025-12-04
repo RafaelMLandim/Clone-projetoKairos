@@ -8,6 +8,7 @@ import TabDays from "../../../../components/TabDays";
 import TabContentDay from "../../../../components/TabContentDay";
 import { useEffect, useState } from "react";
 import {
+  deleteAvariableTimeByDay,
   getAvariableTimesByDoctor,
   saveAvariableTimeByDay,
   type AvariableTimesType,
@@ -24,6 +25,15 @@ const AvailableTimings = (props: any) => {
     saturday: [],
     sunday: [],
   });
+  const [selectedDay, setSelectedDay] = useState<
+    | "monday"
+    | "tuesday"
+    | "wednesday"
+    | "thursday"
+    | "friday"
+    | "saturday"
+    | "sunday"
+  >("monday");
 
   const addAvariableTime = async (
     inputText: string,
@@ -39,14 +49,20 @@ const AvailableTimings = (props: any) => {
     await saveAvariableTimeByDay(inputText, "teste", day);
     setAvariableTimes((prev) => ({
       ...prev,
-      [day]: [...prev[day], inputText], 
+      [day]: [...prev[day], inputText],
     }));
+  };
+
+  const removeAvariableTimeByDay = async () => {
+    await deleteAvariableTimeByDay(selectedDay);
+    setAvariableTimes((prev) => ({ ...prev, [selectedDay]: [] }));
   };
 
   const feachAvariableTimes = async () => {
     const response = await getAvariableTimesByDoctor("Rafael");
     setAvariableTimes(response);
   };
+
   useEffect(() => {
     feachAvariableTimes();
   }, []);
@@ -144,7 +160,7 @@ const AvailableTimings = (props: any) => {
                         <div className="card-header">
                           <h3>Selecione os horários disponíveis</h3>
                         </div>
-                        <TabDays />
+                        <TabDays setSelectedDay={setSelectedDay} />
                         <div className="tab-content pt-0">
                           <TabContentDay
                             addAvariableTime={addAvariableTime}
@@ -226,7 +242,9 @@ const AvailableTimings = (props: any) => {
         <DoctorFooter />
       </div>
 
-      <RemoveAvariableTimeModal />
+      <RemoveAvariableTimeModal
+        removeAvariableTimeByDay={removeAvariableTimeByDay}
+      />
       {/* /Remove Slots */}
     </>
   );

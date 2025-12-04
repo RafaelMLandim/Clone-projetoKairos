@@ -1,66 +1,6 @@
 import { doctordashboardprofile01 } from "../feature-module/frontend/imagepath";
-
-export interface Appointment {
-  id: number;
-  appointmentNumber: string;
-  name: string;
-  date: string;
-  visitType: string;
-  callType: string;
-  image: string;
-  phone: string;
-  email: string;
-  status: "cancelled" | "upcoming" | "completed";
-}
-
-export const getAppoimentsByFilters = async (params: {
-  page: number;
-  limit: number;
-  status: "cancelled" | "upcoming" | "completed";
-  date: string;
-}) => {
-  const [startStr, endStr] = params.date.split("-").map((d) => d.trim());
-
-  const toISODate = (d: string) => {
-    const [day, month, year] = d.split("/");
-    return new Date(`${year}-${month}-${day}`);
-  };
-
-  const startDate = toISODate(startStr);
-  const endDate = toISODate(endStr);
-  endDate.setHours(23, 59, 59, 999);
-
-  const appointmentByFilter = appointments.filter((appointment) => {
-    if (appointment.status !== params.status) return false;
-    const appointmentDate = new Date(appointment.date);
-    return appointmentDate >= startDate && appointmentDate <= endDate;
-  });
-
-  const totalItens = appointmentByFilter.length;
-  const start = (params.page - 1) * params.limit;
-  const end = start + params.limit;
-  const data = appointmentByFilter.slice(start, end);
-
-  const totalPages = Math.ceil(totalItens / params.limit);
-
-  const hasNextPage = end < totalItens;
-
-  return { data, totalItens, hasNextPage, totalPages };
-};
-
-export const getAppoimentsLength = async () => {
-  return {
-    cancelled: appointments.filter(
-      (appointment) => appointment.status === "cancelled"
-    ).length,
-    completed: appointments.filter(
-      (appointment) => appointment.status === "completed"
-    ).length,
-    upcoming: appointments.filter(
-      (appointment) => appointment.status === "upcoming"
-    ).length,
-  };
-};
+import type { Appointment } from "../service/AppoimentService";
+import type { Patient } from "../service/PatientService";
 
 export const appointments: Appointment[] = [
   // ===== CANCELLED =====
@@ -309,18 +249,289 @@ export const appointments: Appointment[] = [
     status: "completed",
   },
 ];
-
-export interface AvariableTimesType {
-  monday: string[];
-  tuesday: string[];
-  wednesday: string[];
-  thursday: string[];
-  friday: string[];
-  saturday: string[];
-  sunday: string[];
-}
-
-const days = {
+export const patients: Patient[] = [
+  {
+    id: 1,
+    appointmentNumber: "Apt0001",
+    name: "Rafael Gomes",
+    age: 42,
+    gender: "Male",
+    blood: "AB+",
+    date: "2025-11-11T10:45:00.000Z",
+    location: "Alabama, USA",
+    lastBooking: "2025-02-27",
+    image: doctordashboardprofile01,
+    phone: "(11) 91234-5671",
+    email: "rafael.gomes@email.com",
+  },
+  {
+    id: 2,
+    appointmentNumber: "Apt0002",
+    name: "Kelly Stevens",
+    age: 37,
+    gender: "Female",
+    blood: "O+",
+    date: "2025-11-05T11:50:00.000Z",
+    location: "San Diego, USA",
+    lastBooking: "2025-03-20",
+    image: doctordashboardprofile01,
+    phone: "(11) 91234-5672",
+    email: "kelly.stevens@email.com",
+  },
+  {
+    id: 3,
+    appointmentNumber: "Apt0003",
+    name: "Marcos Andrade",
+    age: 29,
+    gender: "Male",
+    blood: "A+",
+    date: "2025-10-19T09:30:00.000Z",
+    location: "Houston, USA",
+    lastBooking: "2025-01-14",
+    image: doctordashboardprofile01,
+    phone: "(11) 91234-5673",
+    email: "marcos.andrade@email.com",
+  },
+  {
+    id: 4,
+    appointmentNumber: "Apt0004",
+    name: "Sophia Clark",
+    age: 34,
+    gender: "Female",
+    blood: "B+",
+    date: "2025-12-01T14:10:00.000Z",
+    location: "Seattle, USA",
+    lastBooking: "2025-04-02",
+    image: doctordashboardprofile01,
+    phone: "(11) 91234-5674",
+    email: "sophia.clark@email.com",
+  },
+  {
+    id: 5,
+    appointmentNumber: "Apt0005",
+    name: "Henrique Santos",
+    age: 46,
+    gender: "Male",
+    blood: "O-",
+    date: "2025-08-22T16:25:00.000Z",
+    location: "Miami, USA",
+    lastBooking: "2025-05-19",
+    image: doctordashboardprofile01,
+    phone: "(11) 91234-5675",
+    email: "henrique.santos@email.com",
+  },
+  {
+    id: 6,
+    appointmentNumber: "Apt0006",
+    name: "Emily Johnson",
+    age: 31,
+    gender: "Female",
+    blood: "A-",
+    date: "2025-07-14T13:40:00.000Z",
+    location: "Boston, USA",
+    lastBooking: "2025-02-05",
+    image: doctordashboardprofile01,
+    phone: "(11) 91234-5676",
+    email: "emily.johnson@email.com",
+  },
+  {
+    id: 7,
+    appointmentNumber: "Apt0007",
+    name: "Lucas Ferreira",
+    age: 27,
+    gender: "Male",
+    blood: "B-",
+    date: "2025-09-03T08:15:00.000Z",
+    location: "Denver, USA",
+    lastBooking: "2025-03-11",
+    image: doctordashboardprofile01,
+    phone: "(11) 91234-5677",
+    email: "lucas.ferreira@email.com",
+  },
+  {
+    id: 8,
+    appointmentNumber: "Apt0008",
+    name: "Isabella Wright",
+    age: 40,
+    gender: "Female",
+    blood: "O+",
+    date: "2025-05-27T15:00:00.000Z",
+    location: "New York, USA",
+    lastBooking: "2025-01-30",
+    image: doctordashboardprofile01,
+    phone: "(11) 91234-5678",
+    email: "isabella.wright@email.com",
+  },
+  {
+    id: 9,
+    appointmentNumber: "Apt0009",
+    name: "Thiago Ribeiro",
+    age: 36,
+    gender: "Male",
+    blood: "AB-",
+    date: "2025-06-09T10:00:00.000Z",
+    location: "Toronto, Canada",
+    lastBooking: "2025-02-12",
+    image: doctordashboardprofile01,
+    phone: "(11) 91234-5679",
+    email: "thiago.ribeiro@email.com",
+  },
+  {
+    id: 10,
+    appointmentNumber: "Apt0010",
+    name: "Olivia Martinez",
+    age: 32,
+    gender: "Female",
+    blood: "A+",
+    date: "2025-10-01T12:30:00.000Z",
+    location: "Orlando, USA",
+    lastBooking: "2025-04-08",
+    image: doctordashboardprofile01,
+    phone: "(11) 90000-0010",
+    email: "olivia.martinez@email.com",
+  },
+  {
+    id: 11,
+    appointmentNumber: "Apt0011",
+    name: "Daniel Costa",
+    age: 45,
+    gender: "Male",
+    blood: "B+",
+    date: "2025-11-16T09:50:00.000Z",
+    location: "Dallas, USA",
+    lastBooking: "2025-03-05",
+    image: doctordashboardprofile01,
+    phone: "(11) 90000-0011",
+    email: "daniel.costa@email.com",
+  },
+  {
+    id: 12,
+    appointmentNumber: "Apt0012",
+    name: "Victoria Allen",
+    age: 28,
+    gender: "Female",
+    blood: "O+",
+    date: "2025-04-12T11:20:00.000Z",
+    location: "Chicago, USA",
+    lastBooking: "2025-01-11",
+    image: doctordashboardprofile01,
+    phone: "(11) 90000-0012",
+    email: "victoria.allen@email.com",
+  },
+  {
+    id: 13,
+    appointmentNumber: "Apt0013",
+    name: "Pedro Almeida",
+    age: 39,
+    gender: "Male",
+    blood: "A-",
+    date: "2025-08-18T14:45:00.000Z",
+    location: "Phoenix, USA",
+    lastBooking: "2025-05-01",
+    image: doctordashboardprofile01,
+    phone: "(11) 90000-0013",
+    email: "pedro.almeida@email.com",
+  },
+  {
+    id: 14,
+    appointmentNumber: "Apt0014",
+    name: "Hailey Cooper",
+    age: 33,
+    gender: "Female",
+    blood: "B-",
+    date: "2025-05-22T09:00:00.000Z",
+    location: "Las Vegas, USA",
+    lastBooking: "2025-02-09",
+    image: doctordashboardprofile01,
+    phone: "(11) 90000-0014",
+    email: "hailey.cooper@email.com",
+  },
+  {
+    id: 15,
+    appointmentNumber: "Apt0015",
+    name: "Bruno Garcia",
+    age: 44,
+    gender: "Male",
+    blood: "O+",
+    date: "2025-07-30T13:55:00.000Z",
+    location: "Kansas City, USA",
+    lastBooking: "2025-04-18",
+    image: doctordashboardprofile01,
+    phone: "(11) 90000-0015",
+    email: "bruno.garcia@email.com",
+  },
+  {
+    id: 16,
+    appointmentNumber: "Apt0016",
+    name: "Mia Thompson",
+    age: 30,
+    gender: "Female",
+    blood: "AB+",
+    date: "2025-06-02T16:40:00.000Z",
+    location: "Portland, USA",
+    lastBooking: "2025-03-02",
+    image: doctordashboardprofile01,
+    phone: "(11) 90000-0016",
+    email: "mia.thompson@email.com",
+  },
+  {
+    id: 17,
+    appointmentNumber: "Apt0017",
+    name: "Ricardo Mendes",
+    age: 41,
+    gender: "Male",
+    blood: "A+",
+    date: "2025-09-25T11:10:00.000Z",
+    location: "Atlanta, USA",
+    lastBooking: "2025-01-29",
+    image: doctordashboardprofile01,
+    phone: "(11) 90000-0017",
+    email: "ricardo.mendes@email.com",
+  },
+  {
+    id: 18,
+    appointmentNumber: "Apt0018",
+    name: "Ella Brooks",
+    age: 35,
+    gender: "Female",
+    blood: "O-",
+    date: "2025-03-17T10:30:00.000Z",
+    location: "Philadelphia, USA",
+    lastBooking: "2025-02-25",
+    image: doctordashboardprofile01,
+    phone: "(11) 90000-0018",
+    email: "ella.brooks@email.com",
+  },
+  {
+    id: 19,
+    appointmentNumber: "Apt0019",
+    name: "Matheus Rezende",
+    age: 26,
+    gender: "Male",
+    blood: "B+",
+    date: "2025-10-03T15:15:00.000Z",
+    location: "San Francisco, USA",
+    lastBooking: "2025-04-12",
+    image: doctordashboardprofile01,
+    phone: "(11) 90000-0019",
+    email: "matheus.rezende@email.com",
+  },
+  {
+    id: 20,
+    appointmentNumber: "Apt0020",
+    name: "Chloe Ramirez",
+    age: 38,
+    gender: "Female",
+    blood: "AB-",
+    date: "2025-12-12T08:40:00.000Z",
+    location: "New Jersey, USA",
+    lastBooking: "2025-03-28",
+    image: doctordashboardprofile01,
+    phone: "(11) 90000-0020",
+    email: "chloe.ramirez@email.com",
+  },
+];
+export const days = {
   monday: [
     "09:30",
     "10:00",
@@ -346,28 +557,4 @@ const days = {
   friday: ["09:00", "09:30", "10:00", "11:00", "11:30", "14:00", "15:00"],
   saturday: ["08:00", "08:30", "09:00", "10:00", "10:30"],
   sunday: ["09:00", "09:30", "10:00", "10:30"],
-};
-export const getAvariableTimesByDoctor = async (
-  id: string
-): Promise<AvariableTimesType> => {
-  console.log("esse é o ", id);
-
-  return days;
-};
-
-export const saveAvariableTimeByDay = async (
-  value: string,
-  id: string,
-  day:
-    | "monday"
-    | "tuesday"
-    | "wednesday"
-    | "thursday"
-    | "friday"
-    | "saturday"
-    | "sunday"
-) => {
-  console.log(id);
-  days[day].push(value);
-  console.log(days[day]);
 };

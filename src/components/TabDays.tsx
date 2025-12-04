@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Link } from "react-router-dom";
 
 const days = [
@@ -31,10 +32,22 @@ const days = [
   },
 ];
 
-export default function TabDays() {
+interface TabDaysProps {
+  setSelectedDay: (
+    day:
+      | "monday"
+      | "tuesday"
+      | "wednesday"
+      | "thursday"
+      | "friday"
+      | "saturday"
+      | "sunday"
+  ) => void;
+}
+export default function TabDays(props: TabDaysProps) {
   return (
     <div className="available-tab">
-      <label className="form-label">Select Available days</label>
+      <label className="form-label">Selecione os dias disponíveis</label>
       <ul className="nav">
         {days.map((day, index) => (
           <li key={index}>
@@ -43,6 +56,9 @@ export default function TabDays() {
               className={`${index === 0 ? "active" : ""}`}
               data-bs-toggle="tab"
               data-bs-target={day.dataTarget}
+              onClick={() =>
+                props.setSelectedDay(day.dataTarget.split("#")[1] as any)
+              }
             >
               {day.day}
             </Link>
