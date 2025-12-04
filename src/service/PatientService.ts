@@ -15,6 +15,10 @@ export interface Patient {
   email: string;
 }
 
-export const getPatiants = async (): Promise<Patient[]> => {
-  return patients;
+export const getPatiantsBySearch = async (params: {
+  search: string;
+}): Promise<Patient[]> => {
+  return patients.filter((patient) =>
+    patient.name.toLowerCase().includes(params.search.toLowerCase())
+  );
 };
