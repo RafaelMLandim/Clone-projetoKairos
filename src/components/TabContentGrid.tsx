@@ -1,4 +1,4 @@
-import type { Appointment } from "../fakedb/db";
+import type { Appointment } from "../service/AppoimentService";
 import { formatDate } from "../utils/date";
 import AppoimentCardCancelGrid from "./AppoimentCardCancelGrid";
 import AppoimentCardCompletedGrid from "./AppoimentCardCompletedGrid";

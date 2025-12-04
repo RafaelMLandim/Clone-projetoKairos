@@ -7,15 +7,12 @@ import { Link } from "react-router-dom";
 import ImageWithBasePath from "../../../../components/imageWithBasePath";
 import TabContent from "../../../../components/TabContent";
 import { useEffect, useState } from "react";
-import {
-  getAppoimentsByFilters,
-  getAppoimentsLength,
-  type Appointment,
-} from "../../../../fakedb/db";
+
 import TabHead from "../../../../components/TabHead";
 import Pagination from "../../../../components/Pagination";
 import moment from "moment";
 import TabContainerGrid from "../../../../components/TabContentGrid";
+import { getAppoimentsByFilters, getAppoimentsLength, type Appointment } from "../../../../service/AppoimentService";
 
 const Appointments = (props: any) => {
   const today = moment().format("DD/MM/YYYY");

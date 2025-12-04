@@ -36,17 +36,19 @@ export default function TabContentDay(props: TabContentDayProps) {
       className={`tab-pane ${props.id === "monday" ? "active show" : ""}`}
       id={props.id}
     >
-      <div className="slot-box">
+      <div className="slot-box ">
         <div className="slot-header">
           <h5>{props.day}</h5>
           <ul>
             {activeDiv === true ? (
-              <div>
+              <div className="flex gap-2 items-start h-[26px]">
                 <input
+                  className=" border border-[#E6E8EE] rounded-2xl w-28 text-center"
                   type="text"
                   onChange={(event) => setInputText(event.target.value)}
                 />
                 <button
+                  className="btn btn-primary prime-btn h-full py-0"
                   onClick={() => {
                     props.addAvariableTime(inputText, props.id),
                       setActiveDiv(false);
@@ -54,7 +56,12 @@ export default function TabContentDay(props: TabContentDayProps) {
                 >
                   Salvar
                 </button>
-                <button onClick={() => setActiveDiv(false)}>Cancelar</button>
+                <button
+                  className="btn btn-gray h-full py-0"
+                  onClick={() => setActiveDiv(false)}
+                >
+                  Cancelar
+                </button>
               </div>
             ) : (
               <>
